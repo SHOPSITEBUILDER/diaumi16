@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f0e9"><title>DIAUMI 16 — A quieter kind of connection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/brand.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card glass">
+      <div class="brand-lockup"><img class="brand-mark-img" src="/diaumi-logo.png" alt="DIAUMI 16 logo"><div><b>DIAUMI <i>16</i></b><small>LOCKED IN, LINKED UP</small></div></div>
+      <p class="eyebrow">A LITTLE SPACE, JUST FOR YOUR PEOPLE</p><h1>Good conversations<br><em>feel like home.</em></h1>
+      <p class="muted">Meet friends, share a moment, exchange a song — stay close, wherever you are.</p>
+      <div class="auth-tabs"><button class="active" data-auth="login">Sign in</button><button data-auth="register">Create account</button></div>
+      <form id="authForm"><label id="nameField" class="hidden">Your name<input name="name" placeholder="How should we call you?"></label><label>Username<input name="username" autocomplete="username" placeholder="e.g. aum_kannad" required></label><label>Password<input name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required></label><button class="btn btn-dark full" type="submit" id="authSubmit">Enter your space <span>↗</span></button></form>
+      <p class="form-error" id="authError"></p><p class="tiny muted">Your account and posts are stored on this app's server. Choose a password you don't use elsewhere.</p>
+    </div>
+  </div>
+  <main class="app-shell hidden" id="appShell">
+    <aside class="sidebar glass">
+      <div class="brand-lockup"><img class="brand-mark-img" src="/diaumi-logo.png" alt="DIAUMI 16 logo"><div><b>DIAUMI <i>16</i></b><small>LOCKED IN, LINKED UP</small></div></div>
+      <button class="profile-mini" id="openProfile"><div class="avatar" id="sideAvatar">A</div><span><b id="sideName">Aum</b><small id="sideHandle">@username</small></span><span class="dots">···</span></button>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="feed"><span>◫</span> The circle <small>01</small></button>
+        <button class="nav-item" data-view="messages"><span>✉</span> Messages <small id="msgBadge"></small></button>
+        <button class="nav-item" data-view="friends"><span>♧</span> Friends <small id="reqBadge"></small></button>
+        <button class="nav-item" data-view="music"><span>♫</span> The soundtrack</button>
+        <button class="nav-item" data-view="ai"><span>✳</span> Ask DIAUMI</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="online-note"><span class="online-dot"></span><span>Here for the little things.</span></div><button id="logoutBtn" class="text-button">Sign out ↗</button><div class="sidebar-foot">DIAUMI 16 · MADE WITH INTENTION</div></div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar"><div><span class="eyebrow" id="dateLine">YOUR SPACE</span><h2 id="pageTitle">The circle</h2></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="user-chip" id="topProfile"><span class="avatar small" id="topAvatar">A</span><span id="topName">Aum</span></button></div></header>
+      <div class="view active" id="view-feed">
+        <div class="welcome-card"><div><span class="eyebrow">A MOMENT TO SHARE</span><h1>Hey, <em id="welcomeName">friend</em>.<br>What's on your mind?</h1><p>A thought, a photograph, a little piece of today.</p></div><div class="welcome-orbit"><span>✳</span><i></i></div></div>
+        <div class="compose-card glass"><div class="compose-head"><div class="avatar" id="composeAvatar">A</div><textarea id="postText" rows="2" placeholder="Leave a little note for your circle…"></textarea></div><div class="compose-foot"><label class="attach-btn">＋ Add a photo<input type="file" id="postImage" accept="image/*" hidden></label><span id="postImageName" class="tiny muted"></span><button class="btn btn-dark" id="publishBtn">Share moment <span>↗</span></button></div></div>
+        <div class="section-heading"><div><span class="eyebrow">LITTLE UPDATES</span><h3>From your people</h3></div><span class="muted tiny">A softer kind of social</span></div><div id="feedList" class="feed-list"><div class="empty-state">Your circle is waiting. Add a friend or share the first moment.</div></div>
+      </div>
+      <div class="view" id="view-messages">
+        <div class="messages-layout glass"><div class="conversation-list"><div class="panel-title"><div><span class="eyebrow">YOUR PEOPLE</span><h3>Messages</h3></div><button class="round-btn" data-go="friends">＋</button></div><div id="conversationItems" class="conversation-items"><div class="empty-state">Your conversations will appear here.<br><button class="text-link" data-go="friends">Find a friend ↗</button></div></div></div><div class="chat-panel" id="chatPanel"><div class="chat-empty"><div class="empty-symbol">✳</div><h3>Make a little connection.</h3><p>Choose a friend to start a conversation.</p></div></div></div>
+      </div>
+      <div class="view" id="view-friends">
+        <div class="friends-grid"><div class="glass panel-card"><span class="eyebrow">GROW YOUR CIRCLE</span><h3>Find your people.</h3><p class="muted">Search by name or username and send a friend request.</p><div class="search-row"><input id="friendSearch" placeholder="Search people…"><button class="btn btn-dark" id="searchBtn">Search</button></div><div id="searchResults" class="result-list"></div></div><div class="glass panel-card"><div class="panel-title"><div><span class="eyebrow">KNOCK KNOCK</span><h3>Friend requests</h3></div><span class="count-pill" id="requestCount">0</span></div><div id="incomingRequests" class="result-list"><div class="empty-state">No new requests just yet.</div></div></div><div class="glass panel-card friends-panel"><span class="eyebrow">YOUR CIRCLE</span><h3>Friends</h3><div id="friendsList" class="result-list"><div class="empty-state">Your circle starts with one hello.</div></div></div></div>
+      </div>
+      <div class="view" id="view-music">
+        <div class="music-hero"><span class="eyebrow">SOUNDTRACK YOUR STORY</span><h1>Some feelings<br>need <em>a song.</em></h1><p>Little melodies for long drives, soft evenings and everything in between.</p><div class="music-search"><span>⌕</span><input id="musicSearch" placeholder="Search a song, artist or mood…"><button id="musicSearchBtn" class="btn btn-dark">Find music</button></div><div class="music-note">Previews are provided by Apple Music/iTunes where available. Full tracks open on the music service.</div></div>
+        <div class="section-heading"><div><span class="eyebrow">AUM'S CURRENT PLAYLIST</span><h3>Saved for this phase</h3></div><span class="muted tiny">Indian · Indie · Film</span></div><div id="musicList" class="music-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">FIND YOUR NEXT FAVOURITE</span><h3>Explore by feeling</h3></div></div><div class="mood-row"><button data-mood="romantic Hindi indie songs">Soft romance <span>↗</span></button><button data-mood="Gujarati romantic songs">Gujarati warmth <span>↗</span></button><button data-mood="Punjabi love songs">Punjabi love <span>↗</span></button><button data-mood="cinematic Bollywood songs">Cinema feels <span>↗</span></button></div>
+      </div>
+      <div class="view" id="view-ai">
+        <div class="ai-layout glass"><div class="ai-intro"><div class="ai-orb">D<span>✳</span></div><span class="eyebrow">YOUR THOUGHTFUL AI COMPANION</span><h1>Hey, I'm<br><em>DIAUMI 16.</em></h1><p>Ask me anything. We can think it through, find the right words, or simply talk.</p><div class="ai-suggestions"><button data-prompt="Help me write a thoughtful message.">Write something thoughtful ↗</button><button data-prompt="Suggest a song for a romantic Instagram reel.">Find a soundtrack ♫</button><button data-prompt="Explain something to me step by step.">Learn something new ✳</button></div></div><div class="ai-chat"><div class="ai-messages" id="aiMessages"><div class="ai-bubble assistant">Hey there. I'm glad you're here. What's on your mind today?</div></div><form id="aiForm" class="ai-compose"><textarea id="aiInput" rows="1" placeholder="Ask DIAUMI anything…"></textarea><button class="send-btn" type="submit">↑</button></form><p class="tiny muted">DIAUMI can make mistakes. Check important information.</p></div></div>
+      </div>
+      <footer class="page-footer"><span>DIAUMI 16</span><span>Two names. One intelligence. Infinite possibilities.</span><a href="https://aumx27.netlify.app/" target="_blank" rel="noreferrer">Created by Aum ↗</a></footer>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop hidden" id="profileModal"><div class="modal glass"><button class="modal-close" data-close="profileModal">×</button><span class="eyebrow">YOUR IDENTITY</span><h2>A little about you.</h2><label>Display name<input id="editName" maxlength="40"></label><label>About you<input id="editBio" maxlength="140" placeholder="A little line about yourself"></label><label>Avatar image URL <input id="editAvatar" placeholder="Optional image URL"></label><button class="btn btn-dark full" id="saveProfile">Save profile</button></div></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>

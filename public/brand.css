@@ -1,0 +1,42 @@
+/* DIAUMI brand refinements: keeps the app palette warm, calm and non-purple. */
+.brand-mark-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 0;
+  object-fit: contain;
+  box-shadow: none;
+  filter: drop-shadow(0 7px 12px rgba(65, 76, 58, .18));
+}
+
+.ai-layout {
+  position: relative;
+  isolation: isolate;
+}
+
+.ai-layout::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  right: -150px;
+  bottom: -190px;
+  border-radius: 46% 54% 52% 48%;
+  background: radial-gradient(circle at 35% 35%, rgba(224, 205, 164, .55), rgba(130, 145, 112, .18) 52%, transparent 70%);
+  filter: blur(3px);
+  animation: diaumi-liquid 13s ease-in-out infinite alternate;
+}
+
+.ai-orb {
+  border-radius: 42% 58% 53% 47%;
+  animation: diaumi-liquid 7s ease-in-out infinite alternate;
+}
+
+@keyframes diaumi-liquid {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 53% 47%; }
+  to { transform: translate3d(-8px, -10px, 0) rotate(9deg) scale(1.06); border-radius: 57% 43% 45% 55%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-layout::after, .ai-orb { animation: none; }
+}
