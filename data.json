@@ -1,0 +1,50 @@
+{
+  "users": [
+    {
+      "id": "33572250-be44-4cac-9070-6a41b1445d25",
+      "name": "AUM",
+      "username": "aumx27",
+      "password": "$2a$12$ji58RRpH/cXBFz9siSlii.H5/W6fvL8ThNwO1WO1KHA9J2uwYP/UG",
+      "bio": "A little about me…",
+      "avatar": "",
+      "createdAt": "2026-12-18T16:30:43.771Z"
+    },
+    {
+      "id": "703bc7e4-b070-47ae-afb0-1bd5dbed211f",
+      "name": "AUM12",
+      "username": "aumx2716",
+      "password": "$2a$12$vsy5sl91/pVoZbyq/yjvfu/FXi0VDV0X7ntq.APvN3OSBNSR0khFS",
+      "bio": "A little about me…",
+      "avatar": "",
+      "createdAt": "2026-12-18T16:33:09.379Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "0220494b-c276-4591-b55c-f7d22c03347f",
+      "from": "703bc7e4-b070-47ae-afb0-1bd5dbed211f",
+      "to": "33572250-be44-4cac-9070-6a41b1445d25",
+      "status": "accepted",
+      "createdAt": "2026-12-18T16:33:24.948Z"
+    }
+  ],
+  "friendships": [
+    {
+      "a": "703bc7e4-b070-47ae-afb0-1bd5dbed211f",
+      "b": "33572250-be44-4cac-9070-6a41b1445d25",
+      "pair": "33572250-be44-4cac-9070-6a41b1445d25:703bc7e4-b070-47ae-afb0-1bd5dbed211f",
+      "createdAt": "2026-12-18T16:33:32.120Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "6819b3df-4193-45d7-b804-c0f04634ca10",
+      "from": "33572250-be44-4cac-9070-6a41b1445d25",
+      "to": "703bc7e4-b070-47ae-afb0-1bd5dbed211f",
+      "text": "hello",
+      "createdAt": "2026-12-18T16:54:21.293Z"
+    }
+  ],
+  "posts": [],
+  "likes": []
+}
